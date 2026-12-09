@@ -59,6 +59,14 @@ public final class T3NativeControlsModule: Module {
       ViewName("ScrollEdgeBleed")
     }
 
+    AsyncFunction("setThreadHandoff") { (type: String, url: String) in
+      T3ThreadHandoff.set(type: type, url: url)
+    }.runOnQueue(.main)
+
+    AsyncFunction("clearThreadHandoff") { (url: String) in
+      T3ThreadHandoff.clear(url: url)
+    }.runOnQueue(.main)
+
     AsyncFunction("generateDpopKey") { T3DpopKeys.generate() }
 
     AsyncFunction("dpopKeyMatches") { (privateKey: Data, publicKey: Data) in

@@ -289,6 +289,8 @@ class HybridT3Platform : HybridT3PlatformSpec() {
     }
   }
 
+  override fun setHandoffActivity(type: String, url: String?) {}
+
   override fun copyText(text: String) {
     mainHandler.post {
       val manager = AndroidHost.context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

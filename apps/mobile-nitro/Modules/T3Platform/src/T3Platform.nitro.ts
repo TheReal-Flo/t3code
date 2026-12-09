@@ -148,6 +148,12 @@ export declare class T3Platform extends HybridObject {
   /** Opens this app's page in the Settings app, e.g. after a permission was denied. */
   openAppSettings(): void;
 
+  /**
+   * Offers `url` to the user's other Apple devices through Handoff as activity `type`, or stops
+   * offering when `url` is undefined. No-op on Android.
+   */
+  setHandoffActivity(type: string, url: string | undefined): void;
+
   /** Puts `text` on the clipboard, with a success haptic like apps/mobile's copyTextWithHaptic. */
   copyText(text: string): void;
 

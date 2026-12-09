@@ -7,6 +7,7 @@ import * as NodePathLayer from "@effect/platform-node/NodePath";
 import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@t3tools/shared/codexAuthHandoff";
 import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { THREAD_HANDOFF_ACTIVITY_TYPE } from "@t3tools/shared/promptLinks";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -161,6 +162,7 @@ describe("DesktopClerk", () => {
         "requestSingleInstanceLock",
         "on:second-instance",
         "on:open-url",
+        "on:continue-activity",
         "createClerkBridge",
       ]);
       assert.deepEqual(storageMock.mock.calls, [
@@ -454,6 +456,15 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
       assert.strictEqual(open("t3code://pair"), 0);
       assert.strictEqual(open("mailto:hello@example.com"), 0);
       assert.strictEqual(open("t3code://somewhere-else"), 0);
+      const continueActivity = (type: string, webpageURL?: string) => {
+        const event = { preventDefault: vi.fn() };
+        listeners.get("continue-activity")!(event, type, {}, { webpageURL });
+        return event.preventDefault.mock.calls.length;
+      };
+      const handoffLink = "https://app.t3.codes/threads/env-1/thread-2";
+      assert.strictEqual(continueActivity(THREAD_HANDOFF_ACTIVITY_TYPE, handoffLink), 1);
+      assert.strictEqual(continueActivity(THREAD_HANDOFF_ACTIVITY_TYPE), 0);
+      assert.strictEqual(continueActivity("com.example.other", handoffLink), 0);
       yield* Effect.yieldNow;
       assert.deepStrictEqual(received, [
         "https://example.com/page",
@@ -461,6 +472,7 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
         "t3code://new?prompt=hi",
         "t3code://threads/env-1/thread-1",
         pairLink,
+        handoffLink,
       ]);
     }).pipe(
       Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, undefined, listeners)),

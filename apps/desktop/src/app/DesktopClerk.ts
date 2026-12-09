@@ -13,7 +13,7 @@ import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@t3tools/shared/code
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
 import { providerAuthReturnUrl } from "@t3tools/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@t3tools/shared/promptLinks";
+import { promptLinkAppPath, THREAD_HANDOFF_ACTIVITY_TYPE } from "@t3tools/shared/promptLinks";
 import { readPairingAppLink } from "@t3tools/shared/remote";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { clerkFrontendApiHostnameFromPublishableKey } from "@t3tools/shared/relayAuth";
@@ -135,6 +135,18 @@ export const make = Effect.gen(function* () {
   yield* electronApp.on("open-url", (event: { preventDefault: () => void }, url: string) => {
     if (handleOpenUrl(url)) event.preventDefault();
   });
+  yield* electronApp.on(
+    "continue-activity",
+    (
+      event: { preventDefault: () => void },
+      type: string,
+      _userInfo: unknown,
+      details: { readonly webpageURL?: string } | undefined,
+    ) => {
+      if (type !== THREAD_HANDOFF_ACTIVITY_TYPE || !details?.webpageURL) return;
+      if (handleOpenUrl(details.webpageURL)) event.preventDefault();
+    },
+  );
 
   yield* Effect.acquireRelease(
     Effect.try({

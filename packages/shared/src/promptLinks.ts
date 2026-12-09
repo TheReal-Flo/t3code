@@ -4,6 +4,12 @@ import { parseUrl } from "./url.ts";
 
 export const PROMPT_LINK_MAX_PROMPT_LENGTH = 8_000;
 
+/**
+ * Apple Handoff type for an open thread. Its webpageURL is the hosted thread link, which
+ * `promptLinkAppPath` reads. Every app that receives it lists the type in NSUserActivityTypes.
+ */
+export const THREAD_HANDOFF_ACTIVITY_TYPE = "com.t3tools.t3code.thread";
+
 export interface PromptLinkRepository {
   /** Lower case, as repository keys spell it. */
   readonly host: string;

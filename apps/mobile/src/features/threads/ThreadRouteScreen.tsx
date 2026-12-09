@@ -2,6 +2,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { useRememberThreadProject } from "./useRememberThreadProject";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";
+import { useThreadHandoff } from "../../native/threadHandoff";
 import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
 import { buildProjectThreadStartTurnInput } from "../../lib/projectThreadStartTurn";
 import { useWorktreeSetup } from "./use-worktree-setup";
@@ -493,6 +494,11 @@ function LiveThreadRouteController(props: ThreadRouteScreenProps) {
   }
   const routeThreadShown = selectedThread !== null && selectedThreadKey === routeThreadKey;
   const focused = useIsFocused();
+  useThreadHandoff(
+    focused && routeThreadShown && !props.inspectorPresentation
+      ? scopeThreadRef(selectedThread.environmentId, selectedThread.id)
+      : null,
+  );
   const reopening =
     routeName === "Thread" &&
     !props.inspectorPresentation &&

@@ -227,6 +227,10 @@ final class HybridT3Platform: HybridT3PlatformSpec {
     return .async { @MainActor in UIPasteboard.general.string }
   }
 
+  func setHandoffActivity(type: String, url: String?) throws {
+    DispatchQueue.main.async { T3Handoff.shared.set(type: type, url: url) }
+  }
+
   func copyText(text: String) throws {
     DispatchQueue.main.async {
       UIPasteboard.general.string = text

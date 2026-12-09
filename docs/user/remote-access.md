@@ -128,6 +128,10 @@ If a subagent’s separate checkout has only pushed commits that the thread’s 
 
 Over a link with less than full access, the thread arrives limited the way that link's delegated work is: it runs at most in the link's mode, and its agent cannot change your other threads there or use that machine's links. Moving it from an app that is also connected to the other machine lifts this. Otherwise open the thread there and choose **Make it a normal thread**.
 
+## Handoff between Mac and iPhone
+
+The thread open in the macOS desktop app appears as a Handoff suggestion on your iPhone, and the thread open in the iPhone app appears in the Mac's Dock. Choose it to open the same thread there. Both devices need the same Apple Account with Handoff turned on, and the receiving app must already be connected to the thread's environment. A device without T3 Code opens the thread on `app.t3.codes` instead.
+
 ## Manage or revoke access
 
 Manage pairing links and active client sessions in **Settings → Sharing & access** or via `t3 auth --help`.
